@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="安拓智能（ATooli）—— 面向企业级的AI智能场景专家，赋能办公、业务、模式创新与研发交付，实现全维度提效。提供交付型研发场景提效、智能办公助手、业务流程自动化、商业模式创新引擎等企业级AI解决方案。">
+    <meta name="keywords" content="企业AI,智能办公,业务流程自动化,商业模式创新,研发提效,AI驱动交付,安拓智能,ATooli">
+    <meta name="author" content="安拓智能">
+    <title>安拓智能 | 企业级AI智能场景提效专家</title>
+    
+    <!-- Favicon: 使用用户设计的SVG Logo -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg stroke='%231A56E8' stroke-width='10' stroke-linecap='round' stroke-linejoin='round' fill='none'%3E%3Cpath d='M 16 84 L 40 16 L 64 84' /%3E%3Cpath d='M 22 50 L 78 50' /%3E%3Cpath d='M 86 16 L 86 84' /%3E%3Ccircle cx='50' cy='50' r='8' fill='%231A56E8' stroke='none' /%3E%3C/g%3E%3C/svg%3E">
+    <!-- 备用 PNG 兼容性（对于老旧浏览器，使用相同图形的简化版本，但现代浏览器都支持 SVG favicon） -->
+    <link rel="alternate icon" type="image/x-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg stroke='%231A56E8' stroke-width='10' stroke-linecap='round' stroke-linejoin='round' fill='none'%3E%3Cpath d='M 16 84 L 40 16 L 64 84' /%3E%3Cpath d='M 22 50 L 78 50' /%3E%3Cpath d='M 86 16 L 86 84' /%3E%3Ccircle cx='50' cy='50' r='8' fill='%231A56E8' stroke='none' /%3E%3C/g%3E%3C/svg%3E">
+    
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+            color: #111827;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        /* 渐变辅助背景 */
+        .gradient-bg {
+            background: radial-gradient(circle at 10% 20%, rgba(26, 86, 232, 0.03) 0%, rgba(26, 86, 232, 0.01) 80%);
+        }
+
+        /* 容器 */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* 导航栏 */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            transition: all 0.2s;
+        }
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            padding: 1rem 0;
+        }
+        
+        /* Logo 区域样式 - 集成用户设计 */
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+        .logo-icon-wrapper {
+            line-height: 0;
+            display: flex;
+            align-items: center;
+        }
+        .logo-icon-wrapper svg {
+            display: block;
+            width: 44px;
+            height: 44px;
+            transition: transform 0.2s ease;
+        }
+        .logo:hover .logo-icon-wrapper svg {
+            transform: scale(1.02);
+        }
+        .logo-text-group {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+        .logo-text-group span:first-child {
+            font-size: 1.25rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #1A56E8 0%, #3B82F6 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+        }
+        .logo-small {
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: #5B6E8C;
+            letter-spacing: 0.3px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #1F2A44;
+            transition: color 0.2s;
+            font-size: 1rem;
+        }
+        .nav-links a:hover {
+            color: #1A56E8;
+        }
+        .nav-cta {
+            background: #1A56E8;
+            color: white !important;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            transition: background 0.2s, transform 0.1s;
+        }
+        .nav-cta:hover {
+            background: #0F3FBB;
+            color: white !important;
+        }
+        .menu-icon {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #1F2A44;
+        }
+
+        /* 按钮通用 */
+        .btn-primary {
+            display: inline-block;
+            background: #1A56E8;
+            color: white;
+            font-weight: 600;
+            padding: 0.9rem 2rem;
+            border-radius: 48px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            box-shadow: 0 4px 8px rgba(26, 86, 232, 0.2);
+        }
+        .btn-primary:hover {
+            background: #0F3FBB;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(26, 86, 232, 0.25);
+        }
+        .btn-outline {
+            display: inline-block;
+            background: transparent;
+            border: 1.5px solid #1A56E8;
+            color: #1A56E8;
+            font-weight: 600;
+            padding: 0.9rem 2rem;
+            border-radius: 48px;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        .btn-outline:hover {
+            background: #1A56E8;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Hero */
+        .hero {
+            padding: 4rem 0 5rem;
+        }
+        .hero-grid {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        .hero-badge {
+            background: #EEF2FF;
+            color: #1A56E8;
+            padding: 0.3rem 1rem;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 1.5rem;
+        }
+        .hero h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #0A2540 0%, #1A56E8 80%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            max-width: 900px;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            color: #4B5563;
+            max-width: 700px;
+            margin: 1.5rem auto;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .hero-slogan {
+            margin-top: 2rem;
+            background: rgba(26, 86, 232, 0.06);
+            border-radius: 100px;
+            padding: 0.6rem 1.5rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+            color: #1A56E8;
+            font-size: 0.95rem;
+            backdrop-filter: blur(4px);
+        }
+        .hero-slogan i {
+            font-size: 1.1rem;
+        }
+        /* 解决方案卡片 */
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            letter-spacing: -0.01em;
+        }
+        .section-sub {
+            text-align: center;
+            color: #5B6E8C;
+            max-width: 700px;
+            margin: 0 auto 3rem auto;
+            font-size: 1.1rem;
+        }
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        .solution-card {
+            background: white;
+            border-radius: 2rem;
+            padding: 2rem;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s;
+            border: 1px solid rgba(0, 0, 0, 0.03);
+        }
+        .solution-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 35px rgba(0, 0, 0, 0.1);
+            border-color: rgba(26, 86, 232, 0.2);
+        }
+        .card-icon {
+            font-size: 2.5rem;
+            color: #1A56E8;
+            margin-bottom: 1.2rem;
+        }
+        .solution-card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+        }
+        .solution-card p {
+            color: #5B6E8C;
+            margin-bottom: 1.2rem;
+        }
+        .learn-more {
+            color: #1A56E8;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        /* 优势区域 */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .benefit-item {
+            text-align: center;
+            padding: 1rem;
+        }
+        .benefit-icon {
+            background: #EEF2FF;
+            width: 70px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 30px;
+            margin: 0 auto 1.2rem;
+            font-size: 2rem;
+            color: #1A56E8;
+        }
+        /* 联系区域 - 简洁版 */
+        .contact-card {
+            background: #F9FAFE;
+            border-radius: 2rem;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .contact-icon {
+            font-size: 2rem;
+            color: #1A56E8;
+            margin-bottom: 1rem;
+        }
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            margin-top: 1.5rem;
+            align-items: center;
+        }
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.1rem;
+            background: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 60px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+            border: 1px solid #E2E8F0;
+        }
+        .contact-item i {
+            color: #1A56E8;
+            width: 24px;
+            font-size: 1.2rem;
+        }
+        .contact-item span {
+            color: #1F2A44;
+        }
+        .footer {
+            background: #0A2540;
+            color: #CBD5E1;
+            padding: 3rem 0 1.5rem;
+            margin-top: 5rem;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        .footer a {
+            color: #CBD5E1;
+            text-decoration: none;
+        }
+        .footer a:hover {
+            color: white;
+        }
+        .copyright {
+            text-align: center;
+            border-top: 1px solid #1E3A5F;
+            padding-top: 2rem;
+            font-size: 0.85rem;
+            line-height: 1.6;
+        }
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                gap: 1rem;
+                background: white;
+                padding: 1.5rem 0;
+                border-radius: 1rem;
+                margin-top: 1rem;
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .menu-icon {
+                display: block;
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+            .container {
+                padding: 0 20px;
+            }
+            .contact-item {
+                font-size: 0.95rem;
+                padding: 0.6rem 1.2rem;
+            }
+            .hero-slogan {
+                font-size: 0.85rem;
+                padding: 0.5rem 1rem;
+            }
+            .logo-icon-wrapper svg {
+                width: 36px;
+                height: 36px;
+            }
+            .logo-text-group span:first-child {
+                font-size: 1rem;
+            }
+            .logo-small {
+                font-size: 0.6rem;
+            }
+        }
+    </style>
+</head>
+<body class="gradient-bg">
+
+    <!-- 导航栏 -->
+    <div class="navbar">
+        <div class="container nav-container">
+            <!-- 用户自定义 Logo 区域 -->
+            <a href="#" class="logo">
+                <div class="logo-icon-wrapper">
+                    <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <g stroke="#1A56E8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                            <path d="M 16 84 L 40 16 L 64 84" />
+                            <path d="M 22 50 L 78 50" />
+                            <path d="M 86 16 L 86 84" />
+                            <circle cx="50" cy="50" r="8" fill="#1A56E8" stroke="none" />
+                        </g>
+                    </svg>
+                </div>
+                <div class="logo-text-group">
+                    <span>安拓智能</span>
+                    <span class="logo-small">ATooli</span>
+                </div>
+            </a>
+            
+            <div class="menu-icon" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">首页</a></li>
+                <li><a href="#solutions">解决方案</a></li>
+                <li><a href="#advantages">核心优势</a></li>
+                <li><a href="#contact">联系</a></li>
+                <li><a href="#contact" class="nav-cta">预约专家 <i class="fas fa-arrow-right"></i></a></li>
+            </ul>
+        </div>
+    </div>
+
+    <main>
+        <!-- Hero 区域 -->
+        <section id="home" class="hero">
+            <div class="container hero-grid">
+                <div class="hero-badge">
+                    <i class="fas fa-brain"></i> 企业级AI · 全场景提效
+                </div>
+                <h1>让AI重构企业智能工作流</h1>
+                <p>安拓智能（ATooli）面向企业提供AI驱动的办公提效、业务自动化、商业模式创新与研发交付加速，助力组织实现效率跃迁。</p>
+                <div class="hero-slogan">
+                    <i class="fas fa-building"></i> 面向企业级服务 · 真正提高组织效率而非单纯提高个人效率
+                </div>
+                <div class="hero-buttons" style="margin-top: 2rem;">
+                    <a href="#solutions" class="btn-primary">探索解决方案 <i class="fas fa-chevron-right"></i></a>
+                    <a href="#contact" class="btn-outline">联系专家 <i class="fas fa-comments"></i></a>
+                </div>
+                <div style="margin-top: 3rem; display: flex; gap: 2rem; flex-wrap: wrap; justify-content: center; font-size: 0.9rem; color: #5B6E8C;">
+                    <span><i class="fas fa-check-circle" style="color:#1A56E8;"></i> 私有化/混合部署</span>
+                    <span><i class="fas fa-shield-alt" style="color:#1A56E8;"></i> 企业级数据安全</span>
+                    <span><i class="fas fa-chart-line" style="color:#1A56E8;"></i> 全链路智能提效</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 核心解决方案 (四大引擎) -->
+        <section id="solutions">
+            <div class="container">
+                <div class="section-title">AI智能场景 · 四大引擎</div>
+                <div class="section-sub">覆盖企业核心运营与研发环节，实现从“数字化”到“智能化”的全面升级</div>
+                <div class="cards-grid">
+                    <div class="solution-card">
+                        <div class="card-icon"><i class="fas fa-code-branch"></i></div>
+                        <h3>交付型研发场景提效</h3>
+                        <p>AI赋能研发全生命周期：需求分析、代码生成、测试自动化与持续交付，<strong>提升交付效率50%以上</strong>，加速产品价值变现。</p>
+                        <a href="#" class="learn-more">了解详情 <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    <div class="solution-card">
+                        <div class="card-icon"><i class="fas fa-desktop"></i></div>
+                        <h3>智能办公助手</h3>
+                        <p>AI赋能文档处理、会议摘要、任务流自动化，释放团队创造力，办公综合效率提升50%以上。</p>
+                        <a href="#" class="learn-more">了解详情 <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    <div class="solution-card">
+                        <div class="card-icon"><i class="fas fa-robot"></i></div>
+                        <h3>业务流程自动化</h3>
+                        <p>RPA+大模型深度融合，跨系统数据流转、审批自动化、智能决策，显著降低运营成本。</p>
+                        <a href="#" class="learn-more">了解详情 <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    <div class="solution-card">
+                        <div class="card-icon"><i class="fas fa-chart-pie"></i></div>
+                        <h3>商业模式创新引擎</h3>
+                        <p>基于AI的数据洞察与场景重构，驱动产品创新、客户价值挖掘与盈利模式升级。</p>
+                        <a href="#" class="learn-more">了解详情 <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 核心优势 -->
+        <section id="advantages">
+            <div class="container" style="margin-top: 5rem;">
+                <div class="section-title">为什么选择安拓智能</div>
+                <div class="section-sub">领先的AI整合能力与深厚的场景理解，让企业AI落地更简单</div>
+                <div class="benefits-grid">
+                    <div class="benefit-item">
+                        <div class="benefit-icon"><i class="fas fa-layer-group"></i></div>
+                        <h3>AI实战整合力</h3>
+                        <p>深度整合领先AI能力与提效工具，专注企业场景实战化落地，拒绝空谈概念。</p>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon"><i class="fas fa-lock"></i></div>
+                        <h3>企业级安全</h3>
+                        <p>数据加密、权限管控、私有化部署，满足合规要求</p>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+                        <h3>灵活部署</h3>
+                        <p>SaaS/私有化/混合部署，适配不同IT架构</p>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon"><i class="fas fa-plug"></i></div>
+                        <h3>快速集成</h3>
+                        <p>标准API+低代码工具，一周内完成核心场景对接</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 联系区域 -->
+        <section id="contact">
+            <div class="container" style="margin-top: 5rem;">
+                <div class="section-title">联系我们</div>
+                <div class="section-sub">期待与您共同探索AI驱动的效率变革</div>
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-paper-plane"></i>
+                    </div>
+                    <h3 style="font-size: 1.6rem; margin-bottom: 1rem;">开启智能提效对话</h3>
+                    <p style="color: #4B5563; margin-bottom: 0.5rem;">如有业务咨询或合作意向，请通过以下邮箱联系我们，我们将在24小时内回复。</p>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>txiaozhe@gmail.com</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>中国· 杭州市</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h4 style="color:white; margin-bottom: 1rem;">安拓智能</h4>
+                    <p>AI重塑企业未来，让智能创造价值。</p>
+                    <div style="margin-top: 1rem;">
+                        <i class="fab fa-weixin" style="margin-right: 1rem;"></i>
+                        <i class="fab fa-linkedin" style="margin-right: 1rem;"></i>
+                        <i class="fab fa-twitter"></i>
+                    </div>
+                </div>
+                <div>
+                    <h4 style="color:white;">解决方案</h4>
+                    <ul style="list-style: none; margin-top: 0.8rem;">
+                        <li><a href="#">研发交付提效</a></li>
+                        <li><a href="#">智能办公助手</a></li>
+                        <li><a href="#">业务流程自动化</a></li>
+                        <li><a href="#">商业模式创新</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="color:white;">支持</h4>
+                    <ul style="list-style: none; margin-top: 0.8rem;">
+                        <li><a href="#">文档中心</a></li>
+                        <li><a href="#">安全合规</a></li>
+                        <li><a href="#">服务条款</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="color:white;">关于</h4>
+                    <ul style="list-style: none; margin-top: 0.8rem;">
+                        <li><a href="#">公司介绍</a></li>
+                        <li><a href="#">加入我们</a></li>
+                        <li><a href="#">新闻动态</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                © 2025 安拓智能科技有限公司 | ATooli 引领企业AI变革 | 官网 www.atooli.com<br>
+                浙ICP备2025155358号-1
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 移动端菜单切换
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+        // 点击导航链接后关闭菜单
+        const navItems = document.querySelectorAll('.nav-links a');
+        navItems.forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // 平滑锚点滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href === "#" || href === "") return;
+                const target = document.querySelector(href);
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
